@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>برای فرشته‌ کوچولوم</title>
+  <style>
+    body {
+      margin:0; padding:0;
+      font-family: sans-serif;
+      direction: rtl;
+      background: linear-gradient(180deg,#ffeef7,#ffdff1);
+      display:flex; justify-content:center; align-items:center;
+      height:100vh;
+      text-align:center;
+    }
+    .card {
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      width:90%; max-width:420px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.1);
+      animation: fade 0.6s ease;
+    }
+    @keyframes fade {from{opacity:0; transform:translateY(20px);} to{opacity:1;}}
+    h1, p {color:#444;}
+    .btn {
+      margin-top:20px;
+      padding:12px 20px;
+      border:none;
+      background:#ff8abf;
+      color:white;
+      font-size:16px;
+      border-radius:12px;
+      cursor:pointer;
+      box-shadow:0 5px 15px rgba(255,120,170,0.3);
+    }
+    img {max-width:80%; border-radius:16px; margin-top:10px;}
+  </style>
+</head>
+<body>
+  <div class="card" id="page"></div>
+
+  <script>
+    let pages = [
+      <h1>سلام فرشته کوچولوم ✨</h1><p>یه سری حرفا بود که روم نمی‌شد مستقیم بگم… واسه همین اینجا آروم‌آروم میگم.</p>,
+      <h1>هدیه‌ی قشنگ دنیا 🌸</h1><p>تو زیباترین و قشنگ‌ترین هدیه دنیایی. می‌دونی که خیلی دوستت دارم؟ تا ابد… هر اتفاقی هم بیفته تهش به تو می‌رسم.<br><br>از اونجا که شیمی می‌خونم می‌دونم ترکیبمون خیلی خوبه 😌🧪💗</p>,
+      <h1>نازترینِ من 💗</h1><p>تو قشنگ‌ترین و نازترین و گوگولی‌ترین و گودی‌گودی و خولِ منییییی ✨</p>,
+      <h1>تا ابد… ❤️</h1><p>هر ثانیه هم بگم دوستت دارم بازم کمه… تو همه‌چیز منی و حتی از همه‌چیز بودن هم همه‌چیزتری.<br>خواستم بدونی خیلی باارزشی قشنگم.</p>,
+      <h1>یه چیزی برات دارم 🎁</h1><p>می‌خواستم اینو به عنوان عذرخواهی ازم قبول کنی… قول می‌دم بچه‌ی خوبی باشم برات و دیگه اذیتت نکنم.<br>اگه اجازه بدی اینو بندازم دور دستای قشنگت… و تا صبح قربونت برم </p><img src="bracelet.jpg" alt="bracelet" />
+    ];
+
+    let index = 0;
+
+    function render(){
+      let btn = '';
+      if(index < pages.length-1){
+        btn = "<br><button class='btn' onclick='next()'>بعدی</button>";
+      } else {
+        btn = "<br><button class='btn' onclick='alert(\"تمام شد ❤️\")'>پایان</button>";
+      }
+      document.getElementById('page').innerHTML = pages[index] + btn;
+    }
+
+    function next(){
+      if(index < pages.length-1) index++; 
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
